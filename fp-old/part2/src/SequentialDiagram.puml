@@ -1,0 +1,32 @@
+@startuml
+
+participant "Project Lead (PL)" as pl
+participant "Team Member (TM)" as tm
+database Project as proj
+entity Task as t
+
+pl -> proj : Add TM
+alt Successfully added TM
+    proj -> tm : notify TM
+    proj -> pl : display success message
+else Failed to add TM
+    proj -> pl : display failure message
+end
+
+pl -> proj : Add task to project
+proj -> t : Create new task
+activate t
+proj -> pl : display success message
+
+pl -> t : Assign task to TM
+alt Successfully assigned to TM
+    t -> tm : notify TM
+    t -> pl : display success message
+else Failed to assign to TM
+    t -> pl : display failure message
+end
+
+pl -> t : Mark task as complete
+deactivate t
+proj -> tm : Display success message
+@enduml

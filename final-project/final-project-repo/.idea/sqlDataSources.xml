@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="9ded1e89-8d7f-4c86-a966-3ccd01efa0cc" name="identifier.sqlite Mapping">
+      <data-sources db="e3de0235-154b-478b-bd29-d6e39f7cac73" ddl="6bf5869a-03c6-400a-a0fc-269c42506ead" />
+    </mapping>
+  </component>
+</project>

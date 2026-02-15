@@ -1,0 +1,78 @@
+@startuml
+User <|-- ProjectLead
+User <|-- TeamMember
+Project o-- TeamMember
+Project o-- ProjectLead
+Project "1" *--o "many" Task
+Task "1" *--o "1" StatusUpdate
+Task o-- User
+
+abstract class User {
+- firstName: String
+- lastName: String
+- currentProject: Project
+- currentTasks: ArrayList<Task>
+- userId: java.util.UUID
++ getFirstName(): String
++ setFirstName(in firstName: String): void
++ getLastName(): String
++ setLastName(in firstName: String): void
++ getCurrentProject(): Project
++ setCurrentProject(in project: Project): void
++ getCurrentTasks(): ArrayList<Task>
++ getUserId(): java.util.UUID
+}
+
+class TeamMember {
+}
+
+class ProjectLead {
++ addUserToProject(in user: User): void
++ deleteUserFromProject(in user: User): void
++ addTaskToProject(in task: Task): void
++ deleteTaskFromProject(in task: Task): void
+}
+
+class Project {
+- leader: ProjectLead
+- members: ArrayList<User>
+- tasks: ArrayList<Task>
+- projectId: java.util.UUID
++ getLeader(): ProjectLead
++ setLeader(in leader: ProjectLead): void
++ getMembers(): ArrayList<User>
++ getTasks(): ArrayList<Task>
++ getTasks(in teamMember: TeamMember): ArrayList<Task>
++ getTasks(in status: Status): ArrayList<Task>
++ getProjectId(): java.util.UUID
+}
+
+class Task {
+- status: TaskStatus
+- project: Project
+- owner: User
+- statusUpdates: ArrayList<StatusUpdate>
+- taskId: java.util.UUID
++ getStatus(): TaskStatus
++ setStatus(in status: TaskStatus): void
++ getProject(): Project
++ setProject(in project: Project): void
++ getStatusUpdates(): ArrayList<StatusUpdate>
++ addStatusUpdates(in update: StatusUpdate, in status: TaskStatus = this.status): void
++ getTaskId(): java.util.UUID
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+}
+
+class StatusUpdate {
+- message: String
+- timestamp: java.time.LocalDateTime
++ getMessage(): String
++ setMessage(String newMessage): void
++ getTimestamp(): java.time.LocalDateTime
+}
+@enduml

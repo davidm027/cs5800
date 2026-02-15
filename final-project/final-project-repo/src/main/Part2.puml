@@ -1,0 +1,236 @@
+@startuml
+
+' -------------------------------------------
+' ----------------- Model -------------------
+' -------------------------------------------
+package model <<Rectangle>> {
+  class Task {
+      - taskId: Integer
+      - description: String
+      - owner: User
+      - taskStatus: TaskStatus
+      - currentState: TaskState
+      - statusUpdates: List<StatusUpdate>
+      + getTaskId(): int
+      + setId(id: int): void
+      + getDescription(): String
+      + getStatus(): TaskStatus
+      + getStatusUpdates(): List<StatusUpdate>
+      + addUpdate(in text: String): StatusUpdate
+  }
+
+  enum TaskStatus {
+      TODO
+      IN_PROGRESS
+      COMPLETED
+  }
+
+  interface TaskState {
+    + handleStatusUpdate(in task: Task, in update: StatusUpdate): void
+    + getStatus(): TaskStatus
+  }
+
+  class TodoState {
+  }
+
+  class InProgressState {
+  }
+
+  class CompletedState {
+  }
+
+  class TaskFactory {
+      + createTodoTask(in description: String): Task
+      + createTodoTask(in description: String, in status: TaskStatus): Task
+  }
+
+  class StatusUpdate {
+      - timestamp: Instant
+      - updateMessage: String
+      + getUpdateMessage(): String
+      + getTimestamp(): Instant
+  }
+
+  class Project {
+      - projectId: Integer
+      - name: String
+      - lead: ProjectLead
+      - members: List<User>
+      - tasks: List<Task>
+      + getName(): String
+      + getId(): Integer
+      + getLead(): ProjectLead
+      + getMembers(): List<User>
+      + getTasks(): List<Task>
+  }
+
+  interface User {
+      + getId(): Integer
+      + getFullName(): String
+      + setProject(in project: Project): void
+      + getProject(): Project
+  }
+
+  class TeamMember {
+      - id: Integer
+      - firstName: String
+      - lastName: String
+      - project: Project
+  }
+
+  class ProjectLead {
+      - baseUser: User
+  }
+
+  interface StatusObserver {
+      + onStatusUpdate(in project: Project, in task: Task, in update: StatusUpdate): void
+  }
+}
+
+' ----- Model Implementations -----
+Task *-- StatusUpdate
+Project *-- Task : is mediated by <
+Project o-- User : is mediated by <
+Project o-- ProjectLead
+Task *-- TaskState : provides state to <
+
+User <|.. TeamMember
+User <|.. ProjectLead
+StatusObserver <|-- User : notifies >
+ProjectLead *-- User : decorates >
+
+TaskState <|.. TodoState
+TaskState <|.. InProgressState
+TaskState <|.. CompletedState
+
+Project o-- TaskFactory
+Task <-- TaskFactory : creates <
+
+
+' -------------------------------------------
+' ------------------ UI ---------------------
+' -------------------------------------------
+package ui <<Rectangle>> {
+  class MainFrame {
+    - cardLayout: CardLayout
+    - cards: JPanel
+    - projectListPanel: ProjectListPanel
+    - projectDetailPanel: ProjectDetailPanel
+    + setProject(in project: Project): void
+    +addUser(): void
+    +addTask(): void
+    +addUpdate(): void
+    +viewMembers(): void
+    +viewTask(): void
+  }
+
+  class TaskTransferHandler {
+    ...
+  }
+
+  package panel <<Folder>> {
+    class KanbanPanel {
+      ...
+    }
+
+    class ProjectDetailPanel {
+      ...
+    }
+
+    class ProjectListPanel {
+      ...
+    }
+  }
+
+  package dialogs <<Folder>> {
+    class NewProjectDialog {
+      ...
+    }
+
+    class NewStatusUpdateDialog {
+      ...
+    }
+
+    class NewTaskDialog {
+      ...
+    }
+
+    class NewUserDialog {
+      ...
+    }
+
+    class NewDetailDialog {
+      ...
+    }
+  }
+}
+
+' ----- UI Implementations -----
+MainFrame ..> service.ProjectService
+MainFrame o-- ProjectListPanel
+MainFrame o-- ProjectDetailPanel
+
+ProjectListPanel ..> service.ProjectService
+
+ProjectDetailPanel ..> service.ProjectService
+ProjectDetailPanel o-- KanbanPanel
+
+KanbanPanel ..> model.Project
+KanbanPanel ..> model.Task
+
+NewTaskDialog ..> ProjectDetailPanel
+NewStatusUpdateDialog ..> ProjectDetailPanel
+
+ProjectListPanel ..> model.Project
+ProjectDetailPanel ..> model.Project
+ProjectDetailPanel ..> NewTaskDialog
+ProjectDetailPanel ..> NewStatusUpdateDialog
+
+' -------------------------------------------
+' ------------------ DB ---------------------
+' -------------------------------------------
+package db <<Rectangle>> {
+  class ProjectRepository {
+    ...
+  }
+
+  class StatusUpdateRepository {
+    ...
+  }
+
+  class TaskRepository {
+    ...
+  }
+
+  class UserRepository {
+    ...
+  }
+}
+
+' ----- DB Implementations -----
+service.UserService ..> UserRepository
+service.ProjectService ..> ProjectRepository
+service.ProjectService ..> service.UserService
+service.ProjectService ..> TaskRepository
+service.ProjectService ..> StatusUpdateRepository
+
+' -------------------------------------------
+' --------------- Service -------------------
+' -------------------------------------------
+package service <<Rectangle>> {
+  class ProjectService {
+    ...
+  }
+
+  class TaskService {
+    ...
+  }
+
+  class UserService {
+    ...
+  }
+}
+
+' ----- Service Implementations -----
+
+@enduml

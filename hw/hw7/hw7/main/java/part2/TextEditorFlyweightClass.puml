@@ -1,0 +1,40 @@
+@startuml
+CharacterProperties *-- Character
+CharacterProperties o-- CharacterPropertiesFactory
+Document o-- Character
+Document o-- CharacterPropertiesFactory
+
+class Character {
+    - character: char
+    - characterProperty: CharacterProperties
+    + setCharacter(in character: char): void
+    + setCharacterProperty(in characterProperty: CharacterProperties): void
+    + getCharacter(): char
+    + getFont(): String
+    + getColor(): String
+    + getSize(): int
+}
+class CharacterProperties {
+- font: String
+- color: String
+- size: int
++ getFont(): String
++ getColor(): String
++ getSize(): int
+}
+class CharacterPropertiesFactory {
+- flyweights: Map<String, CharacterProperties>
++ setAndRetrieveFlyweightCharacterProperties(in font: String, in color: String, in
+size: int): CharacterProperties
++ sizeOfMap(): int
+}
+class Document {
+- characters: List<Character>
+- propertiesFactory: CharacterPropertiesFactory
++ addCharacter(in c: char, in font: String, in color: String, in size: int): void
++ editCharacterProperties(in index: int, in font: String, in color: String, in size:
+int): void
++ saveToFile(in filename: String): void
++ loadFromFile(in filename: String): void
+}
+@enduml

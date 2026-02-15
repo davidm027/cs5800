@@ -1,0 +1,18 @@
+@startuml
+'https://plantuml.com/object-diagram
+
+object TextEditor
+object CharacterFactory
+object Character
+object Property
+object Font
+object Color
+object Size
+
+Property <|.. Font
+Property <|.. Color
+Property <|.. Size
+Property *-- Character
+Character *-- CharacterFactory
+CharacterFactory *-- TextEditor
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+
+class Task {
+    - taskId: Integer
+    - description: String
+    - owner: User
+    - taskStatus: TaskStatus
+    - currentState: TaskState
+    - statusUpdates: List<StatusUpdate>
+    + getTaskId(): int
+    + setId(id: int): void
+    + getDescription(): String
+    + getStatus(): TaskStatus
+    + getStatusUpdates(): List<StatusUpdate>
+    + addUpdate(in text: String): StatusUpdate
+}
+
+enum TaskStatus {
+    TODO
+    IN_PROGRESS
+    COMPLETED
+}
+
+interface TaskState {
+  + handleStatusUpdate(in task: Task, in update: StatusUpdate): void
+  + getStatus(): TaskStatus
+}
+
+class TodoState {
+}
+
+class InProgressState {
+}
+
+class CompletedState {
+}
+
+class TaskFactory {
+    + createTodoTask(in description: String): Task
+    + createTodoTask(in description: String, in status: TaskStatus): Task
+}
+
+class StatusUpdate {
+    - timestamp: Instant
+    - updateMessage: String
+    + getUpdateMessage(): String
+    + getTimestamp(): Instant
+}
+
+class Project {
+    - projectId: Integer
+    - name: String
+    - lead: ProjectLead
+    - members: List<User>
+    - tasks: List<Task>
+    + getName(): String
+    + getId(): Integer
+    + getLead(): ProjectLead
+    + getMembers(): List<User>
+    + getTasks(): List<Task>
+}
+
+interface User {
+    + getId(): Integer
+    + getFullName(): String
+    + setProject(in project: Project): void
+    + getProject(): Project
+}
+
+class TeamMember {
+    - id: Integer
+    - firstName: String
+    - lastName: String
+    - project: Project
+}
+
+class ProjectLead {
+    - baseUser: User
+}
+
+interface StatusObserver {
+    + onStatusUpdate(in project: Project, in task: Task, in update: StatusUpdate): void
+}
+
+' -------------------------------------------
+
+Task *-- StatusUpdate
+Project *-- Task : is mediated by <
+Project o-- User : is mediated by <
+Project o-- ProjectLead
+Task *-- TaskState : provides state to <
+
+User <|.. TeamMember
+User <|.. ProjectLead
+StatusObserver <|-- User : notifies >
+ProjectLead *-- User : decorates >
+
+TaskState <|.. TodoState
+TaskState <|.. InProgressState
+TaskState <|.. CompletedState
+
+Project o-- TaskFactory
+Task <-- TaskFactory : creates <
+
+@enduml

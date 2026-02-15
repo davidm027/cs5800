@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/DbReset.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/repositories/ProjectRepository.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/repositories/StatusUpdateRepository.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/repositories/TaskRepository.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/repositories/UserRepository.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/schemas/SchemaInitializer.java" dialect="SQLite" />
+    <file url="file://$PROJECT_DIR$/src/main/java/db/schemas/schema.sql" dialect="SQLite" />
+  </component>
+</project>

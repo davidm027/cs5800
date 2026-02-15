@@ -1,0 +1,21 @@
+@startuml
+start
+
+if (Project exists?) then (no)
+  :Create Project;
+else (yes)
+endif
+repeat :Enter project view;
+  split
+    :Add team members to project;
+  split again
+    split
+      :Create/View/Update/Delete task;
+    split again
+      :Assign task;
+    end split
+  end split
+repeat while (Exit program?) is (no) not (yes)
+
+stop
+@enduml
